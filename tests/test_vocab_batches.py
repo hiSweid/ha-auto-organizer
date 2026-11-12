@@ -162368,3 +162368,498 @@ def test_icon_backfill_ofeneinstellungen():
 
 def test_icon_backfill_night_mode_scene():
     assert suggest_entity_icon(_FakeEntry("sensor.night_mode_scene"), OrganizerOptions()) == "mdi:weather-night"
+
+
+def test_batch_winterzeit_umstellung():
+    assert _has_label("sensor.winterzeit_umstellung", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.winterzeit_umstellung"), OrganizerOptions()) == "mdi:clock-outline"
+
+
+def test_batch_zeitsteuerprogramm():
+    assert _has_label("sensor.zeitsteuerprogramm", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.zeitsteuerprogramm"), OrganizerOptions()) == "mdi:calendar-clock"
+
+
+def test_batch_scheduler_job():
+    assert _has_label("sensor.scheduler_job", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.scheduler_job"), OrganizerOptions()) == "mdi:calendar-clock"
+
+
+def test_batch_wait_trigger():
+    assert _has_label("sensor.wait_trigger", "automations")
+
+
+def test_batch_event_rule():
+    assert _has_label("sensor.event_rule", "automations")
+
+
+def test_batch_scene_scheduler():
+    assert _has_label("sensor.scene_scheduler", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.scene_scheduler"), OrganizerOptions()) == "mdi:calendar-clock"
+
+
+def test_batch_monatsplan():
+    assert _has_label("sensor.monatsplan", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.monatsplan"), OrganizerOptions()) == "mdi:calendar-clock"
+
+
+def test_batch_jahresplan():
+    assert _has_label("sensor.jahresplan", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.jahresplan"), OrganizerOptions()) == "mdi:calendar-clock"
+
+
+def test_batch_automationsliste():
+    assert _has_label("sensor.automationsliste", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.automationsliste"), OrganizerOptions()) == "mdi:robot"
+
+
+def test_batch_regelliste():
+    assert _has_label("sensor.regelliste", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.regelliste"), OrganizerOptions()) == "mdi:script-text"
+
+
+def test_batch_verzoegertes_ausschalten():
+    assert _has_label("sensor.verzoegertes_ausschalten", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.verzoegertes_ausschalten"), OrganizerOptions()) == "mdi:timer-outline"
+
+
+def test_batch_szenenliste():
+    assert _has_label("sensor.szenenliste", "scenes")
+
+
+def test_batch_szenenbibliothek():
+    assert _has_label("sensor.szenenbibliothek", "scenes")
+
+
+def test_batch_farbthema():
+    assert _has_label("sensor.farbthema", "scenes")
+    assert suggest_entity_icon(_FakeEntry("sensor.farbthema"), OrganizerOptions()) == "mdi:palette"
+
+
+def test_batch_scene_activate():
+    assert _has_label("sensor.scene_activate", "scenes")
+
+
+def test_batch_saved_scene():
+    assert _has_label("sensor.saved_scene", "scenes")
+
+
+def test_batch_ac_coupled():
+    assert _has_label("sensor.ac_coupled", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.ac_coupled"), OrganizerOptions()) == "mdi:current-ac"
+
+
+def test_batch_dc_coupled():
+    assert _has_label("sensor.dc_coupled", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.dc_coupled"), OrganizerOptions()) == "mdi:current-dc"
+
+
+def test_batch_nettoverbrauch():
+    assert _has_label("sensor.nettoverbrauch", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.nettoverbrauch"), OrganizerOptions()) == "mdi:flash"
+
+
+def test_batch_leistungsbilanz():
+    assert _has_label("sensor.leistungsbilanz", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.leistungsbilanz"), OrganizerOptions()) == "mdi:flash"
+
+
+def test_batch_generation_today():
+    assert _has_label("sensor.generation_today", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.generation_today"), OrganizerOptions()) == "mdi:solar-power"
+
+
+def test_batch_solar_today():
+    assert _has_label("sensor.solar_today", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.solar_today"), OrganizerOptions()) == "mdi:solar-power"
+
+
+def test_batch_pv_surplus():
+    assert _has_label("sensor.pv_surplus", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.pv_surplus"), OrganizerOptions()) == "mdi:solar-power"
+
+
+def test_batch_netzqualitaet():
+    assert _has_label("sensor.netzqualitaet", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.netzqualitaet"), OrganizerOptions()) == "mdi:sine-wave"
+
+
+def test_batch_oberschwingung():
+    assert _has_label("sensor.oberschwingung", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.oberschwingung"), OrganizerOptions()) == "mdi:sine-wave"
+
+
+def test_batch_isolationswiderstand():
+    assert _has_label("sensor.isolationswiderstand", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.isolationswiderstand"), OrganizerOptions()) == "mdi:resistor"
+
+
+def test_batch_insulation_resistance():
+    assert _has_label("sensor.insulation_resistance", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.insulation_resistance"), OrganizerOptions()) == "mdi:resistor"
+
+
+def test_batch_ground_fault():
+    assert _has_label("sensor.ground_fault", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.ground_fault"), OrganizerOptions()) == "mdi:flash-alert"
+
+
+def test_batch_arc_fault():
+    assert _has_label("sensor.arc_fault", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.arc_fault"), OrganizerOptions()) == "mdi:flash-alert"
+
+
+def test_batch_busbar():
+    assert _has_label("sensor.busbar", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.busbar"), OrganizerOptions()) == "mdi:flash"
+
+
+def test_batch_sammelschiene():
+    assert _has_label("sensor.sammelschiene", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.sammelschiene"), OrganizerOptions()) == "mdi:flash"
+
+
+def test_batch_joule():
+    assert _has_label("sensor.joule", "energy")
+
+
+def test_batch_kvarh():
+    assert _has_label("sensor.kvarh", "energy")
+
+
+def test_batch_zeitumstellung():
+    assert _has_label("sensor.zeitumstellung", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.zeitumstellung"), OrganizerOptions()) == "mdi:clock-outline"
+
+
+def test_batch_schwellwertalarm():
+    assert _has_label("sensor.schwellwertalarm", "automations")
+
+
+def test_batch_bedingte_szene():
+    assert _has_label("sensor.bedingte_szene", "automations")
+
+
+def test_batch_rolloplan():
+    assert _has_label("sensor.rolloplan", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.rolloplan"), OrganizerOptions()) == "mdi:calendar-clock"
+
+
+def test_batch_lichtplan():
+    assert _has_label("sensor.lichtplan", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.lichtplan"), OrganizerOptions()) == "mdi:calendar-clock"
+
+
+def test_batch_astro_timer():
+    assert _has_label("sensor.astro_timer", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.astro_timer"), OrganizerOptions()) == "mdi:sun-clock"
+
+
+def test_batch_bettzeit():
+    assert _has_label("sensor.bettzeit", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.bettzeit"), OrganizerOptions()) == "mdi:bed-clock"
+
+
+def test_batch_notfallplan():
+    assert _has_label("sensor.notfallplan", "automations")
+
+
+def test_batch_alarmplan():
+    assert _has_label("sensor.alarmplan", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.alarmplan"), OrganizerOptions()) == "mdi:alarm"
+
+
+def test_batch_timer_start():
+    assert _has_label("sensor.timer_start", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.timer_start"), OrganizerOptions()) == "mdi:timer-outline"
+
+
+def test_batch_timer_ende():
+    assert _has_label("sensor.timer_ende", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.timer_ende"), OrganizerOptions()) == "mdi:timer-outline"
+
+
+def test_batch_timer_finished():
+    assert _has_label("sensor.timer_finished", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.timer_finished"), OrganizerOptions()) == "mdi:timer-outline"
+
+
+def test_batch_daily_timer():
+    assert _has_label("sensor.daily_timer", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.daily_timer"), OrganizerOptions()) == "mdi:timer-outline"
+
+
+def test_batch_weekly_timer():
+    assert _has_label("sensor.weekly_timer", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.weekly_timer"), OrganizerOptions()) == "mdi:calendar-week"
+
+
+def test_batch_nachlauftimer():
+    assert _has_label("sensor.nachlauftimer", "automations")
+    assert suggest_entity_icon(_FakeEntry("sensor.nachlauftimer"), OrganizerOptions()) == "mdi:timer-outline"
+
+
+def test_batch_szenenspeicher():
+    assert _has_label("sensor.szenenspeicher", "scenes")
+    assert suggest_entity_icon(_FakeEntry("sensor.szenenspeicher"), OrganizerOptions()) == "mdi:palette"
+
+
+def test_batch_stimmungsprogramm():
+    assert _has_label("sensor.stimmungsprogramm", "scenes")
+    assert suggest_entity_icon(_FakeEntry("sensor.stimmungsprogramm"), OrganizerOptions()) == "mdi:palette"
+
+
+def test_batch_lichtthema():
+    assert _has_label("sensor.lichtthema", "scenes")
+    assert suggest_entity_icon(_FakeEntry("sensor.lichtthema"), OrganizerOptions()) == "mdi:palette"
+
+
+def test_batch_lichtkombination():
+    assert _has_label("sensor.lichtkombination", "scenes")
+    assert suggest_entity_icon(_FakeEntry("sensor.lichtkombination"), OrganizerOptions()) == "mdi:lightbulb-group"
+
+
+def test_batch_lichtsituation():
+    assert _has_label("sensor.lichtsituation", "scenes")
+    assert suggest_entity_icon(_FakeEntry("sensor.lichtsituation"), OrganizerOptions()) == "mdi:lightbulb-on"
+
+
+def test_batch_lichtpaket():
+    assert _has_label("sensor.lichtpaket", "scenes")
+    assert suggest_entity_icon(_FakeEntry("sensor.lichtpaket"), OrganizerOptions()) == "mdi:lightbulb-group"
+
+
+def test_batch_hue_dimmer_scene():
+    assert _has_label("sensor.hue_dimmer_scene", "scenes")
+
+
+def test_batch_nanoleaf_szene():
+    assert _has_label("sensor.nanoleaf_szene", "scenes")
+    assert suggest_entity_icon(_FakeEntry("sensor.nanoleaf_szene"), OrganizerOptions()) == "mdi:palette"
+
+
+def test_batch_govee_szene():
+    assert _has_label("sensor.govee_szene", "scenes")
+    assert suggest_entity_icon(_FakeEntry("sensor.govee_szene"), OrganizerOptions()) == "mdi:palette"
+
+
+def test_batch_lifx_szene():
+    assert _has_label("sensor.lifx_szene", "scenes")
+    assert suggest_entity_icon(_FakeEntry("sensor.lifx_szene"), OrganizerOptions()) == "mdi:palette"
+
+
+def test_batch_wiz_szene():
+    assert _has_label("sensor.wiz_szene", "scenes")
+    assert suggest_entity_icon(_FakeEntry("sensor.wiz_szene"), OrganizerOptions()) == "mdi:palette"
+
+
+def test_batch_yeelight_szene():
+    assert _has_label("sensor.yeelight_szene", "scenes")
+    assert suggest_entity_icon(_FakeEntry("sensor.yeelight_szene"), OrganizerOptions()) == "mdi:palette"
+
+
+def test_batch_scene_preset():
+    assert _has_label("sensor.scene_preset", "scenes")
+    assert suggest_entity_icon(_FakeEntry("sensor.scene_preset"), OrganizerOptions()) == "mdi:palette"
+
+
+def test_batch_philips_hue_bridge_szene():
+    assert _has_label("sensor.philips_hue_bridge_szene", "scenes")
+
+
+def test_batch_ikea_symfonisk_szene():
+    assert _has_label("sensor.ikea_symfonisk_szene", "scenes")
+
+
+def test_batch_ac_gekoppelt():
+    assert _has_label("sensor.ac_gekoppelt", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.ac_gekoppelt"), OrganizerOptions()) == "mdi:current-ac"
+
+
+def test_batch_dc_gekoppelt():
+    assert _has_label("sensor.dc_gekoppelt", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.dc_gekoppelt"), OrganizerOptions()) == "mdi:current-dc"
+
+
+def test_batch_energy_balance():
+    assert _has_label("sensor.energy_balance", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.energy_balance"), OrganizerOptions()) == "mdi:flash"
+
+
+def test_batch_energiebilanz_heute():
+    assert _has_label("sensor.energiebilanz_heute", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.energiebilanz_heute"), OrganizerOptions()) == "mdi:flash"
+
+
+def test_batch_net_energy():
+    assert _has_label("sensor.net_energy", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.net_energy"), OrganizerOptions()) == "mdi:flash"
+
+
+def test_batch_net_power():
+    assert _has_label("sensor.net_power", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.net_power"), OrganizerOptions()) == "mdi:flash"
+
+
+def test_batch_net_consumption():
+    assert _has_label("sensor.net_consumption", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.net_consumption"), OrganizerOptions()) == "mdi:flash"
+
+
+def test_batch_net_production():
+    assert _has_label("sensor.net_production", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.net_production"), OrganizerOptions()) == "mdi:solar-power"
+
+
+def test_batch_power_balance():
+    assert _has_label("sensor.power_balance", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.power_balance"), OrganizerOptions()) == "mdi:flash"
+
+
+def test_batch_power_quality():
+    assert _has_label("sensor.power_quality", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.power_quality"), OrganizerOptions()) == "mdi:sine-wave"
+
+
+def test_batch_klirrfaktor():
+    assert _has_label("sensor.klirrfaktor", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.klirrfaktor"), OrganizerOptions()) == "mdi:sine-wave"
+
+
+def test_batch_kraftwerksleistung():
+    assert _has_label("sensor.kraftwerksleistung", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.kraftwerksleistung"), OrganizerOptions()) == "mdi:flash"
+
+
+def test_batch_cumulative_energy():
+    assert _has_label("sensor.cumulative_energy", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.cumulative_energy"), OrganizerOptions()) == "mdi:flash"
+
+
+def test_batch_kumulierte_energie():
+    assert _has_label("sensor.kumulierte_energie", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.kumulierte_energie"), OrganizerOptions()) == "mdi:flash"
+
+
+def test_batch_energy_counter():
+    assert _has_label("sensor.energy_counter", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.energy_counter"), OrganizerOptions()) == "mdi:meter-electric"
+
+
+def test_batch_watt_hour():
+    assert _has_label("sensor.watt_hour", "energy")
+
+
+def test_batch_uebertragungsnetz():
+    assert _has_label("sensor.uebertragungsnetz", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.uebertragungsnetz"), OrganizerOptions()) == "mdi:transmission-tower"
+
+
+def test_batch_aqara_radiator():
+    assert _has_label("sensor.aqara_radiator", "climate")
+    assert suggest_entity_icon(_FakeEntry("sensor.aqara_radiator"), OrganizerOptions()) == "mdi:radiator"
+
+
+def test_batch_aqara_wall_outlet():
+    assert _has_label("sensor.aqara_wall_outlet", "switches")
+    assert suggest_entity_icon(_FakeEntry("sensor.aqara_wall_outlet"), OrganizerOptions()) == "mdi:power-socket-eu"
+
+
+def test_icon_backfill_victron_quattro():
+    assert suggest_entity_icon(_FakeEntry("sensor.victron_quattro"), OrganizerOptions()) == "mdi:home-battery"
+
+
+def test_icon_backfill_cerbo_gx():
+    assert suggest_entity_icon(_FakeEntry("sensor.cerbo_gx"), OrganizerOptions()) == "mdi:solar-power"
+
+
+def test_icon_backfill_fisheye_camera():
+    assert suggest_entity_icon(_FakeEntry("sensor.fisheye_camera"), OrganizerOptions()) == "mdi:cctv"
+
+
+def test_icon_backfill_ir_kamera():
+    assert suggest_entity_icon(_FakeEntry("sensor.ir_kamera"), OrganizerOptions()) == "mdi:cctv"
+
+
+def test_icon_backfill_lte_kamera():
+    assert suggest_entity_icon(_FakeEntry("sensor.lte_kamera"), OrganizerOptions()) == "mdi:camera-wireless"
+
+
+def test_icon_backfill_hundekamera():
+    assert suggest_entity_icon(_FakeEntry("sensor.hundekamera"), OrganizerOptions()) == "mdi:camera-front"
+
+
+def test_icon_backfill_heat_camera():
+    assert suggest_entity_icon(_FakeEntry("sensor.heat_camera"), OrganizerOptions()) == "mdi:thermometer-lines"
+
+
+def test_icon_backfill_timelapse_kamera():
+    assert suggest_entity_icon(_FakeEntry("sensor.timelapse_kamera"), OrganizerOptions()) == "mdi:camera-timer"
+
+
+def test_icon_backfill_hdmi_extender():
+    assert suggest_entity_icon(_FakeEntry("sensor.hdmi_extender"), OrganizerOptions()) == "mdi:hdmi-port"
+
+
+def test_icon_backfill_mop_dryer():
+    assert suggest_entity_icon(_FakeEntry("sensor.mop_dryer"), OrganizerOptions()) == "mdi:hair-dryer"
+
+
+def test_icon_backfill_ladekontakte():
+    assert suggest_entity_icon(_FakeEntry("sensor.ladekontakte"), OrganizerOptions()) == "mdi:lightning-bolt-circle"
+
+
+def test_icon_backfill_rauchklappe():
+    assert suggest_entity_icon(_FakeEntry("sensor.rauchklappe"), OrganizerOptions()) == "mdi:fire-alert"
+
+
+def test_icon_backfill_lora():
+    assert suggest_entity_icon(_FakeEntry("sensor.lora"), OrganizerOptions()) == "mdi:radio-tower"
+
+
+def test_icon_backfill_yeelight_cube():
+    assert suggest_entity_icon(_FakeEntry("sensor.yeelight_cube"), OrganizerOptions()) == "mdi:cube-outline"
+
+
+def test_icon_backfill_saunalicht():
+    assert suggest_entity_icon(_FakeEntry("sensor.saunalicht"), OrganizerOptions()) == "mdi:hot-tub"
+
+
+def test_icon_backfill_kantenschneider():
+    assert suggest_entity_icon(_FakeEntry("sensor.kantenschneider"), OrganizerOptions()) == "mdi:broom"
+
+
+def test_icon_backfill_gelenkschloss():
+    assert suggest_entity_icon(_FakeEntry("sensor.gelenkschloss"), OrganizerOptions()) == "mdi:lock-smart"
+
+
+def test_icon_backfill_terrassenreiniger():
+    assert suggest_entity_icon(_FakeEntry("sensor.terrassenreiniger"), OrganizerOptions()) == "mdi:spray"
+
+
+def test_icon_backfill_water_mist():
+    assert suggest_entity_icon(_FakeEntry("sensor.water_mist"), OrganizerOptions()) == "mdi:sprinkler-variant"
+
+
+def test_icon_backfill_lamellendach_motor():
+    assert suggest_entity_icon(_FakeEntry("sensor.lamellendach_motor"), OrganizerOptions()) == "mdi:window-shutter"
+
+
+def test_icon_backfill_twist_lock():
+    assert suggest_entity_icon(_FakeEntry("sensor.twist_lock"), OrganizerOptions()) == "mdi:rotate-right"
+
+
+def test_icon_backfill_wasserwerfer():
+    assert suggest_entity_icon(_FakeEntry("sensor.wasserwerfer"), OrganizerOptions()) == "mdi:sprinkler"
+
+
+def test_icon_backfill_wannenueberlauf():
+    assert suggest_entity_icon(_FakeEntry("sensor.wannenueberlauf"), OrganizerOptions()) == "mdi:home-flood"
+
+
+def test_icon_backfill_sunbed():
+    assert suggest_entity_icon(_FakeEntry("sensor.sunbed"), OrganizerOptions()) == "mdi:weather-sunny"
+
+
+def test_icon_backfill_tanning_bed():
+    assert suggest_entity_icon(_FakeEntry("sensor.tanning_bed"), OrganizerOptions()) == "mdi:weather-sunny"
