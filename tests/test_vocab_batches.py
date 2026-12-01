@@ -162863,3 +162863,657 @@ def test_icon_backfill_sunbed():
 
 def test_icon_backfill_tanning_bed():
     assert suggest_entity_icon(_FakeEntry("sensor.tanning_bed"), OrganizerOptions()) == "mdi:weather-sunny"
+
+
+def test_batch_ejector_pit():
+    assert _has_label("sensor.ejector_pit", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.ejector_pit"), OrganizerOptions()) == "mdi:water-pump"
+
+
+def test_batch_relief_valve_drip():
+    assert _has_label("sensor.relief_valve_drip", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.relief_valve_drip"), OrganizerOptions()) == "mdi:valve"
+
+
+def test_batch_sicherheitsgruppe_tropft():
+    assert _has_label("sensor.sicherheitsgruppe_tropft", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.sicherheitsgruppe_tropft"), OrganizerOptions()) == "mdi:water-boiler-alert"
+
+
+def test_batch_judo_zewa():
+    assert _has_label("sensor.judo_zewa", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.judo_zewa"), OrganizerOptions()) == "mdi:valve"
+
+
+def test_batch_herumlungern():
+    assert _has_label("sensor.herumlungern", "motion")
+
+
+def test_batch_pir_ausgeloest():
+    assert _has_label("sensor.pir_ausgeloest", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.pir_ausgeloest"), OrganizerOptions()) == "mdi:motion-sensor"
+
+
+def test_batch_hc_sr505():
+    assert _has_label("sensor.hc_sr505", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.hc_sr505"), OrganizerOptions()) == "mdi:motion-sensor"
+
+
+def test_batch_zielanzahl():
+    assert _has_label("sensor.zielanzahl", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.zielanzahl"), OrganizerOptions()) == "mdi:account-multiple"
+
+
+def test_batch_pir_sensitivity():
+    assert _has_label("sensor.pir_sensitivity", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.pir_sensitivity"), OrganizerOptions()) == "mdi:motion-sensor"
+
+
+def test_batch_radar_sensitivity():
+    assert _has_label("sensor.radar_sensitivity", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.radar_sensitivity"), OrganizerOptions()) == "mdi:radar"
+
+
+def test_batch_detection_angle():
+    assert _has_label("sensor.detection_angle", "motion")
+
+
+def test_batch_blickwinkel_pir():
+    assert _has_label("sensor.blickwinkel_pir", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.blickwinkel_pir"), OrganizerOptions()) == "mdi:motion-sensor"
+
+
+def test_batch_tresterbehaelter():
+    assert _has_label("sensor.tresterbehaelter", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.tresterbehaelter"), OrganizerOptions()) == "mdi:coffee-maker"
+
+
+def test_batch_rinse_aid():
+    assert _has_label("sensor.rinse_aid", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.rinse_aid"), OrganizerOptions()) == "mdi:dishwasher"
+
+
+def test_batch_bohnen_leer():
+    assert _has_label("sensor.bohnen_leer", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.bohnen_leer"), OrganizerOptions()) == "mdi:coffee-maker"
+
+
+def test_batch_bratroehre():
+    assert _has_label("sensor.bratroehre", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.bratroehre"), OrganizerOptions()) == "mdi:toaster-oven"
+
+
+def test_batch_backroehre():
+    assert _has_label("sensor.backroehre", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.backroehre"), OrganizerOptions()) == "mdi:toaster-oven"
+
+
+def test_batch_konvektomat():
+    assert _has_label("sensor.konvektomat", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.konvektomat"), OrganizerOptions()) == "mdi:toaster-oven"
+
+
+def test_batch_kochmulde():
+    assert _has_label("sensor.kochmulde", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.kochmulde"), OrganizerOptions()) == "mdi:stove"
+
+
+def test_batch_schnellgarer():
+    assert _has_label("sensor.schnellgarer", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.schnellgarer"), OrganizerOptions()) == "mdi:pot-steam"
+
+
+def test_batch_flaschenkuehler():
+    assert _has_label("sensor.flaschenkuehler", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.flaschenkuehler"), OrganizerOptions()) == "mdi:bottle-wine"
+
+
+def test_batch_airfryer_korb():
+    assert _has_label("sensor.airfryer_korb", "appliances")
+
+
+def test_batch_dryer_vent():
+    assert _has_label("sensor.dryer_vent", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.dryer_vent"), OrganizerOptions()) == "mdi:tumble-dryer"
+
+
+def test_batch_tellerwaermer():
+    assert _has_label("sensor.tellerwaermer", "appliances")
+
+
+def test_batch_plate_warmer():
+    assert _has_label("sensor.plate_warmer", "appliances")
+
+
+def test_batch_warmhaltelade():
+    assert _has_label("sensor.warmhaltelade", "appliances")
+
+
+def test_batch_ruehrmaschine():
+    assert _has_label("sensor.ruehrmaschine", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.ruehrmaschine"), OrganizerOptions()) == "mdi:bowl-mix"
+
+
+def test_batch_grainfather():
+    assert _has_label("sensor.grainfather", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.grainfather"), OrganizerOptions()) == "mdi:beer"
+
+
+def test_batch_kueppersbusch():
+    assert _has_label("sensor.kueppersbusch", "appliances")
+
+
+def test_batch_fissler():
+    assert _has_label("sensor.fissler", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.fissler"), OrganizerOptions()) == "mdi:pot"
+
+
+def test_batch_hotpoint():
+    assert _has_label("sensor.hotpoint", "appliances")
+
+
+def test_batch_maytag():
+    assert _has_label("sensor.maytag", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.maytag"), OrganizerOptions()) == "mdi:washing-machine"
+
+
+def test_batch_instant_vortex():
+    assert _has_label("sensor.instant_vortex", "appliances")
+
+
+def test_batch_secusignal():
+    assert _has_label("sensor.secusignal", "security")
+    assert suggest_entity_icon(_FakeEntry("sensor.secusignal"), OrganizerOptions()) == "mdi:window-open-variant"
+
+
+def test_batch_ally_thermostat():
+    assert _has_label("sensor.ally_thermostat", "climate")
+    assert suggest_entity_icon(_FakeEntry("sensor.ally_thermostat"), OrganizerOptions()) == "mdi:thermostat"
+
+
+def test_batch_tado_srt():
+    assert _has_label("sensor.tado_srt", "climate")
+    assert suggest_entity_icon(_FakeEntry("sensor.tado_srt"), OrganizerOptions()) == "mdi:thermostat"
+
+
+def test_batch_tado_ru02():
+    assert _has_label("sensor.tado_ru02", "climate")
+    assert suggest_entity_icon(_FakeEntry("sensor.tado_ru02"), OrganizerOptions()) == "mdi:thermostat"
+
+
+def test_batch_thread_stick():
+    assert _has_label("sensor.thread_stick", "network")
+    assert suggest_entity_icon(_FakeEntry("sensor.thread_stick"), OrganizerOptions()) == "mdi:usb"
+
+
+def test_batch_mopeka():
+    assert _has_label("sensor.mopeka", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.mopeka"), OrganizerOptions()) == "mdi:propane-tank"
+
+
+def test_batch_ember_mug():
+    assert _has_label("sensor.ember_mug", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.ember_mug"), OrganizerOptions()) == "mdi:coffee"
+
+
+def test_batch_fellow_stagg():
+    assert _has_label("sensor.fellow_stagg", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.fellow_stagg"), OrganizerOptions()) == "mdi:kettle"
+
+
+def test_batch_solix():
+    assert _has_label("sensor.solix", "battery")
+    assert suggest_entity_icon(_FakeEntry("sensor.solix"), OrganizerOptions()) == "mdi:home-battery"
+
+
+def test_batch_warp2():
+    assert _has_label("sensor.warp2", "car")
+    assert suggest_entity_icon(_FakeEntry("sensor.warp2"), OrganizerOptions()) == "mdi:ev-station"
+
+
+def test_batch_gurtwickler_motor():
+    assert _has_label("sensor.gurtwickler_motor", "covers")
+    assert suggest_entity_icon(_FakeEntry("sensor.gurtwickler_motor"), OrganizerOptions()) == "mdi:window-shutter"
+
+
+def test_batch_kellerpumpe_alarm():
+    assert _has_label("sensor.kellerpumpe_alarm", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.kellerpumpe_alarm"), OrganizerOptions()) == "mdi:water-pump"
+
+
+def test_batch_drainagepumpe_stoerung():
+    assert _has_label("sensor.drainagepumpe_stoerung", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.drainagepumpe_stoerung"), OrganizerOptions()) == "mdi:water-pump-off"
+
+
+def test_batch_heizungswasser_austritt():
+    assert _has_label("sensor.heizungswasser_austritt", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.heizungswasser_austritt"), OrganizerOptions()) == "mdi:water-alert"
+
+
+def test_batch_kondensatrinne():
+    assert _has_label("sensor.kondensatrinne", "leak")
+
+
+def test_batch_leckmatte():
+    assert _has_label("sensor.leckmatte", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.leckmatte"), OrganizerOptions()) == "mdi:leak"
+
+
+def test_batch_duschablauf_verstopft():
+    assert _has_label("sensor.duschablauf_verstopft", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.duschablauf_verstopft"), OrganizerOptions()) == "mdi:shower"
+
+
+def test_batch_heizraum_ueberflutung():
+    assert _has_label("sensor.heizraum_ueberflutung", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.heizraum_ueberflutung"), OrganizerOptions()) == "mdi:home-flood"
+
+
+def test_batch_heizraum_wasser():
+    assert _has_label("sensor.heizraum_wasser", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.heizraum_wasser"), OrganizerOptions()) == "mdi:water-alert"
+
+
+def test_batch_kellerablauf_rueckstau():
+    assert _has_label("sensor.kellerablauf_rueckstau", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.kellerablauf_rueckstau"), OrganizerOptions()) == "mdi:home-flood"
+
+
+def test_batch_hebeanlage_hochwasser():
+    assert _has_label("sensor.hebeanlage_hochwasser", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.hebeanlage_hochwasser"), OrganizerOptions()) == "mdi:home-flood"
+
+
+def test_batch_pumpenschacht_alarm():
+    assert _has_label("sensor.pumpenschacht_alarm", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.pumpenschacht_alarm"), OrganizerOptions()) == "mdi:water-pump"
+
+
+def test_batch_zisternenpumpe_stoerung():
+    assert _has_label("sensor.zisternenpumpe_stoerung", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.zisternenpumpe_stoerung"), OrganizerOptions()) == "mdi:water-pump-off"
+
+
+def test_batch_hauptabsperrhahn():
+    assert _has_label("sensor.hauptabsperrhahn", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.hauptabsperrhahn"), OrganizerOptions()) == "mdi:valve"
+
+
+def test_batch_leak_sensor_bathroom():
+    assert _has_label("sensor.leak_sensor_bathroom", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.leak_sensor_bathroom"), OrganizerOptions()) == "mdi:water-alert"
+
+
+def test_batch_leak_sensor_laundry():
+    assert _has_label("sensor.leak_sensor_laundry", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.leak_sensor_laundry"), OrganizerOptions()) == "mdi:washing-machine-alert"
+
+
+def test_batch_water_leak_kitchen():
+    assert _has_label("sensor.water_leak_kitchen", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.water_leak_kitchen"), OrganizerOptions()) == "mdi:water-alert"
+
+
+def test_batch_water_leak_bathroom():
+    assert _has_label("sensor.water_leak_bathroom", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.water_leak_bathroom"), OrganizerOptions()) == "mdi:water-alert"
+
+
+def test_batch_water_leak_basement():
+    assert _has_label("sensor.water_leak_basement", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.water_leak_basement"), OrganizerOptions()) == "mdi:home-flood"
+
+
+def test_batch_fridge_leak():
+    assert _has_label("sensor.fridge_leak", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.fridge_leak"), OrganizerOptions()) == "mdi:water-alert"
+
+
+def test_batch_freezer_leak():
+    assert _has_label("sensor.freezer_leak", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.freezer_leak"), OrganizerOptions()) == "mdi:water-alert"
+
+
+def test_batch_mini_split_leak():
+    assert _has_label("sensor.mini_split_leak", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.mini_split_leak"), OrganizerOptions()) == "mdi:water-alert"
+
+
+def test_batch_dehumidifier_overflow():
+    assert _has_label("sensor.dehumidifier_overflow", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.dehumidifier_overflow"), OrganizerOptions()) == "mdi:water-alert"
+
+
+def test_batch_luftentfeuchter_ueberlauf():
+    assert _has_label("sensor.luftentfeuchter_ueberlauf", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.luftentfeuchter_ueberlauf"), OrganizerOptions()) == "mdi:water-alert"
+
+
+def test_batch_sump_pump_high_water():
+    assert _has_label("sensor.sump_pump_high_water", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.sump_pump_high_water"), OrganizerOptions()) == "mdi:water-pump"
+
+
+def test_batch_septic_tank_alarm():
+    assert _has_label("sensor.septic_tank_alarm", "leak")
+
+
+def test_batch_expansion_tank_leak():
+    assert _has_label("sensor.expansion_tank_leak", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.expansion_tank_leak"), OrganizerOptions()) == "mdi:water-boiler-alert"
+
+
+def test_batch_judo_leckageschutz():
+    assert _has_label("sensor.judo_leckageschutz", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.judo_leckageschutz"), OrganizerOptions()) == "mdi:valve"
+
+
+def test_batch_hansgrohe_pontos():
+    assert _has_label("sensor.hansgrohe_pontos", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.hansgrohe_pontos"), OrganizerOptions()) == "mdi:valve"
+
+
+def test_batch_tapo_t300():
+    assert _has_label("sensor.tapo_t300", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.tapo_t300"), OrganizerOptions()) == "mdi:water-alert"
+
+
+def test_batch_kitchen_sink_leak():
+    assert _has_label("sensor.kitchen_sink_leak", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.kitchen_sink_leak"), OrganizerOptions()) == "mdi:faucet"
+
+
+def test_batch_bathroom_sink_leak():
+    assert _has_label("sensor.bathroom_sink_leak", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.bathroom_sink_leak"), OrganizerOptions()) == "mdi:faucet"
+
+
+def test_batch_water_heater_drip():
+    assert _has_label("sensor.water_heater_drip", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.water_heater_drip"), OrganizerOptions()) == "mdi:water-boiler-alert"
+
+
+def test_batch_lichtschacht_wasser():
+    assert _has_label("sensor.lichtschacht_wasser", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.lichtschacht_wasser"), OrganizerOptions()) == "mdi:home-flood"
+
+
+def test_batch_kellerschacht_wasser():
+    assert _has_label("sensor.kellerschacht_wasser", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.kellerschacht_wasser"), OrganizerOptions()) == "mdi:home-flood"
+
+
+def test_batch_snzb_03p():
+    assert _has_label("sensor.snzb_03p", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.snzb_03p"), OrganizerOptions()) == "mdi:motion-sensor"
+
+
+def test_batch_linptech_ps1bb():
+    assert _has_label("sensor.linptech_ps1bb", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.linptech_ps1bb"), OrganizerOptions()) == "mdi:radar"
+
+
+def test_batch_pir_blind_time():
+    assert _has_label("sensor.pir_blind_time", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.pir_blind_time"), OrganizerOptions()) == "mdi:timer-sand"
+
+
+def test_batch_gate_sensitivity():
+    assert _has_label("sensor.gate_sensitivity", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.gate_sensitivity"), OrganizerOptions()) == "mdi:radar"
+
+
+def test_batch_eufy_motion():
+    assert _has_label("sensor.eufy_motion", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.eufy_motion"), OrganizerOptions()) == "mdi:cctv"
+
+
+def test_batch_unifi_motion():
+    assert _has_label("sensor.unifi_motion", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.unifi_motion"), OrganizerOptions()) == "mdi:cctv"
+
+
+def test_batch_steinel_praesenz():
+    assert _has_label("sensor.steinel_praesenz", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.steinel_praesenz"), OrganizerOptions()) == "mdi:motion-sensor"
+
+
+def test_batch_dahua_smd():
+    assert _has_label("sensor.dahua_smd", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.dahua_smd"), OrganizerOptions()) == "mdi:cctv"
+
+
+def test_batch_smart_motion_detection():
+    assert _has_label("sensor.smart_motion_detection", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.smart_motion_detection"), OrganizerOptions()) == "mdi:cctv"
+
+
+def test_batch_doorbell_motion():
+    assert _has_label("sensor.doorbell_motion", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.doorbell_motion"), OrganizerOptions()) == "mdi:doorbell-video"
+
+
+def test_batch_klingel_bewegung():
+    assert _has_label("sensor.klingel_bewegung", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.klingel_bewegung"), OrganizerOptions()) == "mdi:doorbell-video"
+
+
+def test_batch_ble_motion():
+    assert _has_label("sensor.ble_motion", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.ble_motion"), OrganizerOptions()) == "mdi:bluetooth"
+
+
+def test_batch_tuya_zg_204zm():
+    assert _has_label("sensor.tuya_zg_204zm", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.tuya_zg_204zm"), OrganizerOptions()) == "mdi:radar"
+
+
+def test_batch_frient_moszb_140():
+    assert _has_label("sensor.frient_moszb_140", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.frient_moszb_140"), OrganizerOptions()) == "mdi:motion-sensor"
+
+
+def test_batch_simplisafe_motion():
+    assert _has_label("sensor.simplisafe_motion", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.simplisafe_motion"), OrganizerOptions()) == "mdi:motion-sensor"
+
+
+def test_batch_abode_motion():
+    assert _has_label("sensor.abode_motion", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.abode_motion"), OrganizerOptions()) == "mdi:motion-sensor"
+
+
+def test_batch_netatmo_person():
+    assert _has_label("sensor.netatmo_person", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.netatmo_person"), OrganizerOptions()) == "mdi:cctv"
+
+
+def test_batch_konnected_pir():
+    assert _has_label("sensor.konnected_pir", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.konnected_pir"), OrganizerOptions()) == "mdi:motion-sensor"
+
+
+def test_batch_esphome_pir():
+    assert _has_label("sensor.esphome_pir", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.esphome_pir"), OrganizerOptions()) == "mdi:motion-sensor"
+
+
+def test_batch_esphome_radar():
+    assert _has_label("sensor.esphome_radar", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.esphome_radar"), OrganizerOptions()) == "mdi:radar"
+
+
+def test_batch_bewegung_ausschaltverzoegerung():
+    assert _has_label("sensor.bewegung_ausschaltverzoegerung", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.bewegung_ausschaltverzoegerung"), OrganizerOptions()) == "mdi:timer-sand"
+
+
+def test_batch_nachlauf_bewegung():
+    assert _has_label("sensor.nachlauf_bewegung", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.nachlauf_bewegung"), OrganizerOptions()) == "mdi:timer-sand"
+
+
+def test_batch_radar_empfindlichkeit():
+    assert _has_label("sensor.radar_empfindlichkeit", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.radar_empfindlichkeit"), OrganizerOptions()) == "mdi:radar"
+
+
+def test_batch_thirdreality_motion():
+    assert _has_label("sensor.thirdreality_motion", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.thirdreality_motion"), OrganizerOptions()) == "mdi:motion-sensor"
+
+
+def test_batch_salz_nachfuellen():
+    assert _has_label("sensor.salz_nachfuellen", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.salz_nachfuellen"), OrganizerOptions()) == "mdi:dishwasher"
+
+
+def test_batch_dishwasher_salt():
+    assert _has_label("sensor.dishwasher_salt", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.dishwasher_salt"), OrganizerOptions()) == "mdi:dishwasher"
+
+
+def test_batch_milchsystem():
+    assert _has_label("sensor.milchsystem", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.milchsystem"), OrganizerOptions()) == "mdi:coffee-maker"
+
+
+def test_batch_milchbehaelter():
+    assert _has_label("sensor.milchbehaelter", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.milchbehaelter"), OrganizerOptions()) == "mdi:coffee-maker"
+
+
+def test_batch_backofen_vorheizen():
+    assert _has_label("sensor.backofen_vorheizen", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.backofen_vorheizen"), OrganizerOptions()) == "mdi:toaster-oven"
+
+
+def test_batch_gastrobackofen():
+    assert _has_label("sensor.gastrobackofen", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.gastrobackofen"), OrganizerOptions()) == "mdi:toaster-oven"
+
+
+def test_batch_kombidampfer():
+    assert _has_label("sensor.kombidampfer", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.kombidampfer"), OrganizerOptions()) == "mdi:pot-steam"
+
+
+def test_batch_kombimikrowelle():
+    assert _has_label("sensor.kombimikrowelle", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.kombimikrowelle"), OrganizerOptions()) == "mdi:microwave"
+
+
+def test_batch_induktionswok():
+    assert _has_label("sensor.induktionswok", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.induktionswok"), OrganizerOptions()) == "mdi:pan"
+
+
+def test_batch_kuehlschrankfilter():
+    assert _has_label("sensor.kuehlschrankfilter", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.kuehlschrankfilter"), OrganizerOptions()) == "mdi:fridge"
+
+
+def test_batch_abtaumodus():
+    assert _has_label("sensor.abtaumodus", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.abtaumodus"), OrganizerOptions()) == "mdi:snowflake-melt"
+
+
+def test_batch_nofrost():
+    assert _has_label("sensor.nofrost", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.nofrost"), OrganizerOptions()) == "mdi:fridge"
+
+
+def test_batch_wine_chiller():
+    assert _has_label("sensor.wine_chiller", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.wine_chiller"), OrganizerOptions()) == "mdi:glass-wine"
+
+
+def test_batch_frigidaire():
+    assert _has_label("sensor.frigidaire", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.frigidaire"), OrganizerOptions()) == "mdi:fridge"
+
+
+def test_batch_traeger():
+    assert _has_label("sensor.traeger", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.traeger"), OrganizerOptions()) == "mdi:grill"
+
+
+def test_batch_asko():
+    assert _has_label("sensor.asko", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.asko"), OrganizerOptions()) == "mdi:dishwasher"
+
+
+def test_batch_aerotube():
+    assert _has_label("sensor.aerotube", "fans")
+    assert suggest_entity_icon(_FakeEntry("sensor.aerotube"), OrganizerOptions()) == "mdi:fan"
+
+
+def test_batch_klf200():
+    assert _has_label("sensor.klf200", "covers")
+    assert suggest_entity_icon(_FakeEntry("sensor.klf200"), OrganizerOptions()) == "mdi:window-shutter"
+
+
+def test_batch_bosch_motion():
+    assert _has_label("sensor.bosch_motion", "motion")
+    assert suggest_entity_icon(_FakeEntry("sensor.bosch_motion"), OrganizerOptions()) == "mdi:motion-sensor"
+
+
+def test_batch_tado_va02():
+    assert _has_label("sensor.tado_va02", "climate")
+    assert suggest_entity_icon(_FakeEntry("sensor.tado_va02"), OrganizerOptions()) == "mdi:radiator"
+
+
+def test_batch_snzb_01():
+    assert _has_label("sensor.snzb_01", "switches")
+    assert suggest_entity_icon(_FakeEntry("sensor.snzb_01"), OrganizerOptions()) == "mdi:gesture-tap-button"
+
+
+def test_batch_snzb_02d():
+    assert _has_label("sensor.snzb_02d", "temperature")
+    assert suggest_entity_icon(_FakeEntry("sensor.snzb_02d"), OrganizerOptions()) == "mdi:thermometer"
+
+
+def test_batch_snzb_05p():
+    assert _has_label("sensor.snzb_05p", "leak")
+    assert suggest_entity_icon(_FakeEntry("sensor.snzb_05p"), OrganizerOptions()) == "mdi:water-alert"
+
+
+def test_batch_hmip_wrc2():
+    assert _has_label("sensor.hmip_wrc2", "switches")
+    assert suggest_entity_icon(_FakeEntry("sensor.hmip_wrc2"), OrganizerOptions()) == "mdi:light-switch"
+
+
+def test_batch_hmip_mp3p():
+    assert _has_label("sensor.hmip_mp3p", "security")
+    assert suggest_entity_icon(_FakeEntry("sensor.hmip_mp3p"), OrganizerOptions()) == "mdi:bullhorn"
+
+
+def test_batch_shelly_dw2():
+    assert _has_label("sensor.shelly_dw2", "security")
+    assert suggest_entity_icon(_FakeEntry("sensor.shelly_dw2"), OrganizerOptions()) == "mdi:door-open"
+
+
+def test_batch_rfbridge():
+    assert _has_label("sensor.rfbridge", "network")
+    assert suggest_entity_icon(_FakeEntry("sensor.rfbridge"), OrganizerOptions()) == "mdi:router-wireless"
+
+
+def test_batch_pvvx():
+    assert _has_label("sensor.pvvx", "temperature")
+    assert suggest_entity_icon(_FakeEntry("sensor.pvvx"), OrganizerOptions()) == "mdi:thermometer"
+
+
+def test_batch_igrill():
+    assert _has_label("sensor.igrill", "temperature")
+    assert suggest_entity_icon(_FakeEntry("sensor.igrill"), OrganizerOptions()) == "mdi:grill"
+
+
+def test_batch_ir_lesekopf():
+    assert _has_label("sensor.ir_lesekopf", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.ir_lesekopf"), OrganizerOptions()) == "mdi:meter-electric"
+
+
+def test_batch_fritz_smart_energy():
+    assert _has_label("sensor.fritz_smart_energy", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.fritz_smart_energy"), OrganizerOptions()) == "mdi:power-socket-de"
