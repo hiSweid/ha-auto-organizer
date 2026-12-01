@@ -14,6 +14,11 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import floor_registry as fr
 from homeassistant.helpers import label_registry as lr
 
+try:  # HA 2026.10+: no own area for an entity without a name of its own
+    from homeassistant.helpers.entity_registry import async_get_unprefixed_name
+except ImportError:  # older HA: no such rule
+    async_get_unprefixed_name = None
+
 from .const import MANAGED_MARKER
 from .rules import (
     LabelSpec,
@@ -424,6 +429,12 @@ class Organizer:
                 for entry in dev_entries:
                     area_id = guesses.get(entry.entity_id)
                     if not area_id:
+                        continue
+                    if async_get_unprefixed_name and not async_get_unprefixed_name(
+                        self.hass, entry
+                    ):
+                        # HA rejects an own area for an entity without a name
+                        # of its own (ValueError); it can only follow its device.
                         continue
                     result.assigned += 1
                     result.changes.append(

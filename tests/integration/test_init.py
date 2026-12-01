@@ -764,6 +764,7 @@ async def test_assign_areas_reconciles_existing_per_entity_overrides(
         "sp1_light",
         suggested_object_id="sp1_light",
         device_id=device.id,
+        original_name="Kronleuchter",
     )
     ent_reg.async_get_or_create(
         "number",
@@ -771,6 +772,7 @@ async def test_assign_areas_reconciles_existing_per_entity_overrides(
         "sp1_level",
         suggested_object_id="sp1_level",
         device_id=device.id,
+        original_name="Level",
     )
     ent_reg.async_update_entity("light.sp1_light", area_id=area.id)
     ent_reg.async_update_entity("number.sp1_level", area_id=area.id)
@@ -783,6 +785,37 @@ async def test_assign_areas_reconciles_existing_per_entity_overrides(
     assert dev_reg.async_get(device.id).area_id == area.id
     assert ent_reg.async_get("light.sp1_light").area_id is None
     assert ent_reg.async_get("number.sp1_level").area_id is None
+
+
+async def test_assign_areas_skips_unnamed_entities_on_conflicting_device(
+    hass: HomeAssistant,
+) -> None:
+    """HA 2026.10+ refuses an own area for an entity without a name of its
+    own (ValueError). Such entities must be skipped, not abort the run.
+    """
+    from homeassistant.helpers import area_registry as ar
+    from homeassistant.helpers import entity_registry as er
+
+    if not hasattr(er, "async_get_unprefixed_name"):
+        pytest.skip("HA without the own-name rule")
+
+    area_reg = ar.async_get(hass)
+    area_reg.async_get_or_create("Sittingpit")
+    area_reg.async_get_or_create("Wohnzimmer")
+    entry = await _add_entry(hass)
+    device = await _add_device(hass, entry.entry_id, "Unnamed Bridge")
+    ent_reg = er.async_get(hass)
+    for uid, oid in (("u_a", "sittingpit_unnamed"), ("u_b", "wohnzimmer_unnamed")):
+        ent_reg.async_get_or_create(
+            "sensor", "test", uid, suggested_object_id=oid, device_id=device.id
+        )
+
+    await hass.services.async_call(
+        DOMAIN, "assign_areas", {"dry_run": False}, blocking=True, return_response=True
+    )
+
+    assert ent_reg.async_get("sensor.sittingpit_unnamed").area_id is None
+    assert ent_reg.async_get("sensor.wohnzimmer_unnamed").area_id is None
 
 
 async def test_assign_areas_does_not_promote_conflicting_device(
@@ -809,6 +842,7 @@ async def test_assign_areas_does_not_promote_conflicting_device(
         "conflict_a",
         suggested_object_id="sittingpit_bridge_rssi",
         device_id=device.id,
+        original_name="Sittingpit RSSI",
     )
     ent_reg.async_get_or_create(
         "sensor",
@@ -816,6 +850,7 @@ async def test_assign_areas_does_not_promote_conflicting_device(
         "conflict_b",
         suggested_object_id="wohnzimmer_bridge_rssi",
         device_id=device.id,
+        original_name="Wohnzimmer RSSI",
     )
 
     await hass.services.async_call(

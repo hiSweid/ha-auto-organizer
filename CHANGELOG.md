@@ -6,6 +6,17 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.11.41] - 2026-12-01
+
+### Fixed
+- `assign_areas` no longer aborts on Home Assistant 2026.10 and newer when a device's
+  entities disagree on the room: entities without a name of their own are skipped,
+  because Home Assistant only lets them follow their device's area.
+
+### Changed
+- README: badges and install steps are hidden in the Marketplace (2026.12+).
+- CI tests now run on Python 3.14 against the current Home Assistant test release.
+
 ## [0.11.40] - 2026-11-11
 
 ### Fixed

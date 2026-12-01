@@ -1,6 +1,8 @@
 # Entity Auto-Organizer for Home Assistant
 
+<!-- ha-marketplace:exclude-start -->
 [![Marketplace | HACS Default](https://img.shields.io/badge/Marketplace%20%7C%20HACS-Default-41BDF5.svg)](https://www.hacs.xyz/docs/marketplace/)
+<!-- ha-marketplace:exclude-end -->
 
 Automatically assigns [Labels](https://www.home-assistant.io/docs/organizing/labels/),
 **Areas** and **Icons** to your entities — by domain, device class, and
@@ -16,6 +18,7 @@ Automatically assigns [Labels](https://www.home-assistant.io/docs/organizing/lab
 - ⏱️ Runs on startup, on an interval, and auto-labels new entities
 - 🌍 German (default) / English
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 [![Open in Marketplace / HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=hiSweid&repository=ha-auto-organizer&category=integration)
@@ -34,6 +37,7 @@ HACS installs move to the Marketplace automatically on the update to 2026.11.
 Add Integration → Entity Auto-Organizer*.
 
 Manual: copy `custom_components/auto_organizer` into `config/custom_components/`.
+<!-- ha-marketplace:exclude-end -->
 
 ## Services
 
