@@ -164343,3 +164343,503 @@ def test_icon_backfill_spuelmittel():
 
 def test_icon_backfill_biomuell_sammelbehaelter():
     assert suggest_entity_icon(_FakeEntry("sensor.biomuell_sammelbehaelter"), OrganizerOptions()) == "mdi:leaf"
+
+
+def test_batch_micro_drip():
+    assert _has_label("sensor.micro_drip", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.micro_drip"), OrganizerOptions()) == "mdi:water-outline"
+
+
+def test_batch_weed_eater():
+    assert _has_label("sensor.weed_eater", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.weed_eater"), OrganizerOptions()) == "mdi:grass"
+
+
+def test_batch_gardenhose():
+    assert _has_label("sensor.gardenhose", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.gardenhose"), OrganizerOptions()) == "mdi:pipe"
+
+
+def test_batch_thuja():
+    assert _has_label("sensor.thuja", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.thuja"), OrganizerOptions()) == "mdi:tree"
+
+
+def test_batch_spielturm():
+    assert _has_label("sensor.spielturm", "garden")
+
+
+def test_batch_sektorenregner():
+    assert _has_label("sensor.sektorenregner", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.sektorenregner"), OrganizerOptions()) == "mdi:sprinkler-variant"
+
+
+def test_batch_giesszeit():
+    assert _has_label("sensor.giesszeit", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.giesszeit"), OrganizerOptions()) == "mdi:watering-can"
+
+
+def test_batch_laubhaufen():
+    assert _has_label("sensor.laubhaufen", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.laubhaufen"), OrganizerOptions()) == "mdi:leaf"
+
+
+def test_batch_kiesbeet():
+    assert _has_label("sensor.kiesbeet", "garden")
+
+
+def test_batch_gabione():
+    assert _has_label("sensor.gabione", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.gabione"), OrganizerOptions()) == "mdi:wall"
+
+
+def test_batch_obstschnitt():
+    assert _has_label("sensor.obstschnitt", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.obstschnitt"), OrganizerOptions()) == "mdi:tree"
+
+
+def test_batch_bluehwiese():
+    assert _has_label("sensor.bluehwiese", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.bluehwiese"), OrganizerOptions()) == "mdi:flower"
+
+
+def test_batch_weidenzaun():
+    assert _has_label("sensor.weidenzaun", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.weidenzaun"), OrganizerOptions()) == "mdi:fence"
+
+
+def test_batch_kartoffelturm():
+    assert _has_label("sensor.kartoffelturm", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.kartoffelturm"), OrganizerOptions()) == "mdi:pot-mix"
+
+
+def test_batch_froschteich():
+    assert _has_label("sensor.froschteich", "garden")
+
+
+def test_batch_teichschlamm():
+    assert _has_label("sensor.teichschlamm", "garden")
+
+
+def test_batch_kathrein():
+    assert _has_label("sensor.kathrein", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.kathrein"), OrganizerOptions()) == "mdi:set-top-box"
+
+
+def test_batch_vu_plus():
+    assert _has_label("sensor.vu_plus", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.vu_plus"), OrganizerOptions()) == "mdi:set-top-box"
+
+
+def test_batch_programmfuehrer():
+    assert _has_label("sensor.programmfuehrer", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.programmfuehrer"), OrganizerOptions()) == "mdi:television-guide"
+
+
+def test_batch_coreelec():
+    assert _has_label("sensor.coreelec", "media")
+
+
+def test_batch_osmc():
+    assert _has_label("sensor.osmc", "media")
+
+
+def test_batch_homatics():
+    assert _has_label("sensor.homatics", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.homatics"), OrganizerOptions()) == "mdi:set-top-box"
+
+
+def test_batch_dune_hd():
+    assert _has_label("sensor.dune_hd", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.dune_hd"), OrganizerOptions()) == "mdi:set-top-box"
+
+
+def test_batch_ugoos():
+    assert _has_label("sensor.ugoos", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.ugoos"), OrganizerOptions()) == "mdi:set-top-box"
+
+
+def test_batch_xgimi():
+    assert _has_label("sensor.xgimi", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.xgimi"), OrganizerOptions()) == "mdi:projector"
+
+
+def test_batch_vizio():
+    assert _has_label("sensor.vizio", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.vizio"), OrganizerOptions()) == "mdi:television"
+
+
+def test_batch_apple_tv_plus():
+    assert _has_label("sensor.apple_tv_plus", "media")
+
+
+def test_batch_wow_tv():
+    assert _has_label("sensor.wow_tv", "media")
+
+
+def test_batch_fiio():
+    assert _has_label("sensor.fiio", "media")
+
+
+def test_batch_arylic():
+    assert _has_label("sensor.arylic", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.arylic"), OrganizerOptions()) == "mdi:speaker"
+
+
+def test_batch_linkplay():
+    assert _has_label("sensor.linkplay", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.linkplay"), OrganizerOptions()) == "mdi:cast-audio"
+
+
+def test_batch_up2stream():
+    assert _has_label("sensor.up2stream", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.up2stream"), OrganizerOptions()) == "mdi:cast-audio"
+
+
+def test_batch_eversolo():
+    assert _has_label("sensor.eversolo", "media")
+
+
+def test_batch_iqaudio():
+    assert _has_label("sensor.iqaudio", "media")
+
+
+def test_batch_max2play():
+    assert _has_label("sensor.max2play", "media")
+
+
+def test_batch_kef_ls50():
+    assert _has_label("sensor.kef_ls50", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.kef_ls50"), OrganizerOptions()) == "mdi:speaker"
+
+
+def test_batch_kef_lsx():
+    assert _has_label("sensor.kef_lsx", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.kef_lsx"), OrganizerOptions()) == "mdi:speaker"
+
+
+def test_batch_hifi_rose():
+    assert _has_label("sensor.hifi_rose", "media")
+
+
+def test_batch_streaming_dac():
+    assert _has_label("sensor.streaming_dac", "media")
+
+
+def test_batch_audirvana():
+    assert _has_label("sensor.audirvana", "media")
+
+
+def test_batch_serviio():
+    assert _has_label("sensor.serviio", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.serviio"), OrganizerOptions()) == "mdi:server-network"
+
+
+def test_batch_forked_daapd():
+    assert _has_label("sensor.forked_daapd", "media")
+
+
+def test_batch_snapclient():
+    assert _has_label("sensor.snapclient", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.snapclient"), OrganizerOptions()) == "mdi:cast-audio"
+
+
+def test_batch_analogue_pocket():
+    assert _has_label("sensor.analogue_pocket", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.analogue_pocket"), OrganizerOptions()) == "mdi:gamepad-variant"
+
+
+def test_batch_time_to_sunburn():
+    assert _has_label("sensor.time_to_sunburn", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.time_to_sunburn"), OrganizerOptions()) == "mdi:sun-clock"
+
+
+def test_batch_eigenschutzzeit():
+    assert _has_label("sensor.eigenschutzzeit", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.eigenschutzzeit"), OrganizerOptions()) == "mdi:sun-clock"
+
+
+def test_batch_ueber_dem_horizont():
+    assert _has_label("sensor.ueber_dem_horizont", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.ueber_dem_horizont"), OrganizerOptions()) == "mdi:weather-sunset-up"
+
+
+def test_batch_unter_dem_horizont():
+    assert _has_label("sensor.unter_dem_horizont", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.unter_dem_horizont"), OrganizerOptions()) == "mdi:weather-sunset-down"
+
+
+def test_batch_ueber_horizont():
+    assert _has_label("sensor.ueber_horizont", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.ueber_horizont"), OrganizerOptions()) == "mdi:weather-sunset-up"
+
+
+def test_batch_sonne_oben():
+    assert _has_label("sensor.sonne_oben", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.sonne_oben"), OrganizerOptions()) == "mdi:weather-sunny"
+
+
+def test_batch_sonne_unten():
+    assert _has_label("sensor.sonne_unten", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.sonne_unten"), OrganizerOptions()) == "mdi:weather-night"
+
+
+def test_batch_schattenseite():
+    assert _has_label("sensor.schattenseite", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.schattenseite"), OrganizerOptions()) == "mdi:theme-light-dark"
+
+
+def test_batch_heliodon():
+    assert _has_label("sensor.heliodon", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.heliodon"), OrganizerOptions()) == "mdi:sun-angle"
+
+
+def test_batch_campbell_stokes():
+    assert _has_label("sensor.campbell_stokes", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.campbell_stokes"), OrganizerOptions()) == "mdi:weather-sunny"
+
+
+def test_batch_astro_function():
+    assert _has_label("sensor.astro_function", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.astro_function"), OrganizerOptions()) == "mdi:sun-clock"
+
+
+def test_batch_sun_offset():
+    assert _has_label("sensor.sun_offset", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.sun_offset"), OrganizerOptions()) == "mdi:sun-clock"
+
+
+def test_batch_plus1pm():
+    assert _has_label("sensor.plus1pm", "switches")
+    assert suggest_entity_icon(_FakeEntry("sensor.plus1pm"), OrganizerOptions()) == "mdi:power-socket-eu"
+
+
+def test_batch_pro3em():
+    assert _has_label("sensor.pro3em", "energy")
+    assert suggest_entity_icon(_FakeEntry("sensor.pro3em"), OrganizerOptions()) == "mdi:transmission-tower"
+
+
+def test_batch_pulsar():
+    assert _has_label("sensor.pulsar", "car")
+    assert suggest_entity_icon(_FakeEntry("sensor.pulsar"), OrganizerOptions()) == "mdi:ev-station"
+
+
+def test_batch_nea_smart():
+    assert _has_label("sensor.nea_smart", "climate")
+    assert suggest_entity_icon(_FakeEntry("sensor.nea_smart"), OrganizerOptions()) == "mdi:thermostat"
+
+
+def test_batch_harmony():
+    assert _has_label("sensor.harmony", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.harmony"), OrganizerOptions()) == "mdi:remote-tv"
+
+
+def test_batch_bambus():
+    assert _has_label("sensor.bambus", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.bambus"), OrganizerOptions()) == "mdi:sprout"
+
+
+def test_batch_wandschlauchbox():
+    assert _has_label("sensor.wandschlauchbox", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.wandschlauchbox"), OrganizerOptions()) == "mdi:pipe"
+
+
+def test_batch_bodenhuelse():
+    assert _has_label("sensor.bodenhuelse", "garden")
+
+
+def test_batch_pop_up_sprinkler():
+    assert _has_label("sensor.pop_up_sprinkler", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.pop_up_sprinkler"), OrganizerOptions()) == "mdi:sprinkler-variant"
+
+
+def test_batch_ventilkasten():
+    assert _has_label("sensor.ventilkasten", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.ventilkasten"), OrganizerOptions()) == "mdi:pipe-valve"
+
+
+def test_batch_linktap_ventil():
+    assert _has_label("sensor.linktap_ventil", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.linktap_ventil"), OrganizerOptions()) == "mdi:pipe-valve"
+
+
+def test_batch_woox_bewaesserung():
+    assert _has_label("sensor.woox_bewaesserung", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.woox_bewaesserung"), OrganizerOptions()) == "mdi:watering-can"
+
+
+def test_batch_moes_bewaesserung():
+    assert _has_label("sensor.moes_bewaesserung", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.moes_bewaesserung"), OrganizerOptions()) == "mdi:watering-can"
+
+
+def test_batch_rasenschnitt():
+    assert _has_label("sensor.rasenschnitt", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.rasenschnitt"), OrganizerOptions()) == "mdi:grass"
+
+
+def test_batch_rasenschnittmenge():
+    assert _has_label("sensor.rasenschnittmenge", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.rasenschnittmenge"), OrganizerOptions()) == "mdi:mower-bag"
+
+
+def test_batch_schlauchkupplung():
+    assert _has_label("sensor.schlauchkupplung", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.schlauchkupplung"), OrganizerOptions()) == "mdi:pipe"
+
+
+def test_batch_schlauchverteiler():
+    assert _has_label("sensor.schlauchverteiler", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.schlauchverteiler"), OrganizerOptions()) == "mdi:pipe-valve"
+
+
+def test_batch_naschgarten():
+    assert _has_label("sensor.naschgarten", "garden")
+    assert suggest_entity_icon(_FakeEntry("sensor.naschgarten"), OrganizerOptions()) == "mdi:sprout"
+
+
+def test_batch_octagon_receiver():
+    assert _has_label("sensor.octagon_receiver", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.octagon_receiver"), OrganizerOptions()) == "mdi:set-top-box"
+
+
+def test_batch_timeshift():
+    assert _has_label("sensor.timeshift", "media")
+
+
+def test_batch_eingangsquelle():
+    assert _has_label("sensor.eingangsquelle", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.eingangsquelle"), OrganizerOptions()) == "mdi:audio-input-rca"
+
+
+def test_batch_zappiti():
+    assert _has_label("sensor.zappiti", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.zappiti"), OrganizerOptions()) == "mdi:set-top-box"
+
+
+def test_batch_wiim_amp():
+    assert _has_label("sensor.wiim_amp", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.wiim_amp"), OrganizerOptions()) == "mdi:speaker"
+
+
+def test_batch_topping_dac():
+    assert _has_label("sensor.topping_dac", "media")
+
+
+def test_batch_phono_vorverstaerker():
+    assert _has_label("sensor.phono_vorverstaerker", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.phono_vorverstaerker"), OrganizerOptions()) == "mdi:record-player"
+
+
+def test_batch_minidlna():
+    assert _has_label("sensor.minidlna", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.minidlna"), OrganizerOptions()) == "mdi:server-network"
+
+
+def test_batch_dlna_server():
+    assert _has_label("sensor.dlna_server", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.dlna_server"), OrganizerOptions()) == "mdi:server-network"
+
+
+def test_batch_funkwhale():
+    assert _has_label("sensor.funkwhale", "media")
+
+
+def test_batch_radio_paradise():
+    assert _has_label("sensor.radio_paradise", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.radio_paradise"), OrganizerOptions()) == "mdi:radio"
+
+
+def test_batch_recalbox():
+    assert _has_label("sensor.recalbox", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.recalbox"), OrganizerOptions()) == "mdi:gamepad-variant"
+
+
+def test_batch_sunburn():
+    assert _has_label("sensor.sunburn", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.sunburn"), OrganizerOptions()) == "mdi:weather-sunny"
+
+
+def test_batch_uv_dose():
+    assert _has_label("sensor.uv_dose", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.uv_dose"), OrganizerOptions()) == "mdi:sun-wireless"
+
+
+def test_batch_erythemal():
+    assert _has_label("sensor.erythemal", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.erythemal"), OrganizerOptions()) == "mdi:sun-wireless"
+
+
+def test_batch_sunspot_number():
+    assert _has_label("sensor.sunspot_number", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.sunspot_number"), OrganizerOptions()) == "mdi:white-balance-sunny"
+
+
+def test_batch_solar_activity():
+    assert _has_label("sensor.solar_activity", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.solar_activity"), OrganizerOptions()) == "mdi:flare"
+
+
+def test_batch_solar_cycle():
+    assert _has_label("sensor.solar_cycle", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.solar_cycle"), OrganizerOptions()) == "mdi:white-balance-sunny"
+
+
+def test_batch_solar_storm():
+    assert _has_label("sensor.solar_storm", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.solar_storm"), OrganizerOptions()) == "mdi:flare"
+
+
+def test_batch_xray_flux():
+    assert _has_label("sensor.xray_flux", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.xray_flux"), OrganizerOptions()) == "mdi:flare"
+
+
+def test_batch_unter_horizont():
+    assert _has_label("sensor.unter_horizont", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.unter_horizont"), OrganizerOptions()) == "mdi:weather-sunset-down"
+
+
+def test_batch_sunny_side():
+    assert _has_label("sensor.sunny_side", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.sunny_side"), OrganizerOptions()) == "mdi:weather-sunny"
+
+
+def test_batch_sonnenoffset():
+    assert _has_label("sensor.sonnenoffset", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.sonnenoffset"), OrganizerOptions()) == "mdi:sun-clock"
+
+
+def test_batch_sonnenversatz():
+    assert _has_label("sensor.sonnenversatz", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.sonnenversatz"), OrganizerOptions()) == "mdi:sun-clock"
+
+
+def test_batch_dawn_simulation():
+    assert _has_label("sensor.dawn_simulation", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.dawn_simulation"), OrganizerOptions()) == "mdi:weather-sunset-up"
+
+
+def test_batch_sun_simulation():
+    assert _has_label("sensor.sun_simulation", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.sun_simulation"), OrganizerOptions()) == "mdi:weather-sunny"
+
+
+def test_batch_sonnensimulation():
+    assert _has_label("sensor.sonnensimulation", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.sonnensimulation"), OrganizerOptions()) == "mdi:weather-sunny"
+
+
+def test_batch_spf_faktor():
+    assert _has_label("sensor.spf_faktor", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.spf_faktor"), OrganizerOptions()) == "mdi:sunglasses"
+
+
+def test_batch_ismartgate():
+    assert _has_label("sensor.ismartgate", "covers")
+    assert suggest_entity_icon(_FakeEntry("sensor.ismartgate"), OrganizerOptions()) == "mdi:garage-variant"
+
+
+def test_batch_3d_printer():
+    assert _has_label("sensor.3d_printer", "appliances")
+    assert suggest_entity_icon(_FakeEntry("sensor.3d_printer"), OrganizerOptions()) == "mdi:printer-3d"
