@@ -164052,3 +164052,46 @@ def test_batch_fluessiggastank():
 def test_batch_quarzstrahler():
     assert _has_label("sensor.quarzstrahler", "climate")
     assert suggest_entity_icon(_FakeEntry("sensor.quarzstrahler"), OrganizerOptions()) == "mdi:radiator"
+
+
+def test_batch_salzstand_enthaerter():
+    assert _has_label("sensor.salzstand_enthaerter", "water")
+
+
+def test_batch_badewanne_einlauf():
+    assert _has_label("sensor.badewanne_einlauf", "water")
+    assert suggest_entity_icon(_FakeEntry("sensor.badewanne_einlauf"), OrganizerOptions()) == "mdi:bathtub"
+
+
+def test_batch_lipsync():
+    assert _has_label("sensor.lipsync", "media")
+
+
+def test_batch_wetterwarnung_dwd():
+    assert _has_label("sensor.wetterwarnung_dwd", "weather")
+    assert suggest_entity_icon(_FakeEntry("sensor.wetterwarnung_dwd"), OrganizerOptions()) == "mdi:weather-lightning"
+
+
+def test_batch_thunderstorm_warning():
+    assert _has_label("sensor.thunderstorm_warning", "weather")
+    assert suggest_entity_icon(_FakeEntry("sensor.thunderstorm_warning"), OrganizerOptions()) == "mdi:weather-lightning"
+
+
+def test_batch_zisterne_fuellstand():
+    assert _has_label("sensor.zisterne_fuellstand", "water")
+    assert suggest_entity_icon(_FakeEntry("sensor.zisterne_fuellstand"), OrganizerOptions()) == "mdi:water-percent"
+
+
+def test_batch_wasserhauptventil():
+    assert _has_label("sensor.wasserhauptventil", "water")
+    assert suggest_entity_icon(_FakeEntry("sensor.wasserhauptventil"), OrganizerOptions()) == "mdi:pipe-valve"
+
+
+def test_batch_kabelloser_kopfhoerer():
+    assert _has_label("sensor.kabelloser_kopfhoerer", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.kabelloser_kopfhoerer"), OrganizerOptions()) == "mdi:headphones-bluetooth"
+
+
+def test_batch_tv_remote():
+    assert _has_label("sensor.tv_remote", "media")
+    assert suggest_entity_icon(_FakeEntry("sensor.tv_remote"), OrganizerOptions()) == "mdi:remote"

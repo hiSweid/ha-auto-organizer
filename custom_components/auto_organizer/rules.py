@@ -48303,6 +48303,15 @@ SPECIFIC_ICONS: Final[dict[str, str]] = {
     "fluessiggastank": "mdi:gas-cylinder",
     "quarzstrahler": "mdi:radiator",
 
+    # --- incremental vocabulary batch (auto-generated + collision-checked) ---
+    "badewanne einlauf": "mdi:bathtub",
+    "wetterwarnung dwd": "mdi:weather-lightning",
+    "thunderstorm warning": "mdi:weather-lightning",
+    "zisterne fuellstand": "mdi:water-percent",
+    "wasserhauptventil": "mdi:pipe-valve",
+    "kabelloser kopfhoerer": "mdi:headphones-bluetooth",
+    "tv remote": "mdi:remote",
+
 }
 
 # --- keyword fallbacks --------------------------------------------------
@@ -97657,6 +97666,17 @@ KEYWORD_LABELS: Final[dict[str, str]] = {
     "teichheizer": "garden",
     "fluessiggastank": "energy",
     "quarzstrahler": "climate",
+
+    # --- incremental vocabulary batch (auto-generated + collision-checked) ---
+    "salzstand enthaerter": "water",
+    "badewanne einlauf": "water",
+    "lipsync": "media",
+    "wetterwarnung dwd": "weather",
+    "thunderstorm warning": "weather",
+    "zisterne fuellstand": "water",
+    "wasserhauptventil": "water",
+    "kabelloser kopfhoerer": "media",
+    "tv remote": "media",
 
 }
 
