@@ -164095,3 +164095,251 @@ def test_batch_kabelloser_kopfhoerer():
 def test_batch_tv_remote():
     assert _has_label("sensor.tv_remote", "media")
     assert suggest_entity_icon(_FakeEntry("sensor.tv_remote"), OrganizerOptions()) == "mdi:remote"
+
+
+def test_batch_fog_warning():
+    assert _has_label("sensor.fog_warning", "weather")
+    assert suggest_entity_icon(_FakeEntry("sensor.fog_warning"), OrganizerOptions()) == "mdi:weather-fog"
+
+
+def test_batch_weekly_rain():
+    assert _has_label("sensor.weekly_rain", "weather")
+    assert suggest_entity_icon(_FakeEntry("sensor.weekly_rain"), OrganizerOptions()) == "mdi:weather-pouring"
+
+
+def test_batch_regenwahrscheinlichkeit_morgen():
+    assert _has_label("sensor.regenwahrscheinlichkeit_morgen", "weather")
+    assert suggest_entity_icon(_FakeEntry("sensor.regenwahrscheinlichkeit_morgen"), OrganizerOptions()) == "mdi:weather-rainy"
+
+
+def test_batch_gefrierender_regen():
+    assert _has_label("sensor.gefrierender_regen", "weather")
+    assert suggest_entity_icon(_FakeEntry("sensor.gefrierender_regen"), OrganizerOptions()) == "mdi:weather-snowy-rainy"
+
+
+def test_batch_regenmenge_woche():
+    assert _has_label("sensor.regenmenge_woche", "weather")
+    assert suggest_entity_icon(_FakeEntry("sensor.regenmenge_woche"), OrganizerOptions()) == "mdi:weather-pouring"
+
+
+def test_batch_regenmenge_monat():
+    assert _has_label("sensor.regenmenge_monat", "weather")
+    assert suggest_entity_icon(_FakeEntry("sensor.regenmenge_monat"), OrganizerOptions()) == "mdi:weather-pouring"
+
+
+def test_batch_severe_weather():
+    assert _has_label("sensor.severe_weather", "weather")
+    assert suggest_entity_icon(_FakeEntry("sensor.severe_weather"), OrganizerOptions()) == "mdi:weather-lightning"
+
+
+def test_batch_shading_angle():
+    assert _has_label("sensor.shading_angle", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.shading_angle"), OrganizerOptions()) == "mdi:sun-angle"
+
+
+def test_batch_sonnenschatten():
+    assert _has_label("sensor.sonnenschatten", "sun")
+    assert suggest_entity_icon(_FakeEntry("sensor.sonnenschatten"), OrganizerOptions()) == "mdi:sun-angle"
+
+
+def test_batch_blade_height():
+    assert _has_label("sensor.blade_height", "mower")
+    assert suggest_entity_icon(_FakeEntry("sensor.blade_height"), OrganizerOptions()) == "mdi:mower"
+
+
+def test_batch_rtk_base():
+    assert _has_label("sensor.rtk_base", "mower")
+    assert suggest_entity_icon(_FakeEntry("sensor.rtk_base"), OrganizerOptions()) == "mdi:antenna"
+
+
+def test_batch_blade_motor():
+    assert _has_label("sensor.blade_motor", "mower")
+    assert suggest_entity_icon(_FakeEntry("sensor.blade_motor"), OrganizerOptions()) == "mdi:robot-mower"
+
+
+def test_batch_maehsaison():
+    assert _has_label("sensor.maehsaison", "mower")
+    assert suggest_entity_icon(_FakeEntry("sensor.maehsaison"), OrganizerOptions()) == "mdi:robot-mower"
+
+
+def test_batch_edge_cutting():
+    assert _has_label("sensor.edge_cutting", "mower")
+    assert suggest_entity_icon(_FakeEntry("sensor.edge_cutting"), OrganizerOptions()) == "mdi:robot-mower"
+
+
+def test_batch_randschnitt():
+    assert _has_label("sensor.randschnitt", "mower")
+    assert suggest_entity_icon(_FakeEntry("sensor.randschnitt"), OrganizerOptions()) == "mdi:robot-mower"
+
+
+def test_batch_guide_wire():
+    assert _has_label("sensor.guide_wire", "mower")
+    assert suggest_entity_icon(_FakeEntry("sensor.guide_wire"), OrganizerOptions()) == "mdi:robot-mower"
+
+
+def test_batch_rtk_antenne():
+    assert _has_label("sensor.rtk_antenne", "mower")
+    assert suggest_entity_icon(_FakeEntry("sensor.rtk_antenne"), OrganizerOptions()) == "mdi:antenna"
+
+
+def test_batch_winterpause_maeher():
+    assert _has_label("sensor.winterpause_maeher", "mower")
+    assert suggest_entity_icon(_FakeEntry("sensor.winterpause_maeher"), OrganizerOptions()) == "mdi:robot-mower"
+
+
+def test_batch_mower_rain_delay():
+    assert _has_label("sensor.mower_rain_delay", "mower")
+    assert suggest_entity_icon(_FakeEntry("sensor.mower_rain_delay"), OrganizerOptions()) == "mdi:weather-rainy"
+
+
+def test_batch_spiralschnitt():
+    assert _has_label("sensor.spiralschnitt", "mower")
+    assert suggest_entity_icon(_FakeEntry("sensor.spiralschnitt"), OrganizerOptions()) == "mdi:robot-mower"
+
+
+def test_icon_backfill_ladespannung_akku():
+    assert suggest_entity_icon(_FakeEntry("sensor.ladespannung_akku"), OrganizerOptions()) == "mdi:battery-charging"
+
+
+def test_icon_backfill_waschkuechenhelligkeit():
+    assert suggest_entity_icon(_FakeEntry("sensor.waschkuechenhelligkeit"), OrganizerOptions()) == "mdi:brightness-6"
+
+
+def test_icon_backfill_firmware_installiert():
+    assert suggest_entity_icon(_FakeEntry("sensor.firmware_installiert"), OrganizerOptions()) == "mdi:package-up"
+
+
+def test_icon_backfill_spuelstation():
+    assert suggest_entity_icon(_FakeEntry("sensor.spuelstation"), OrganizerOptions()) == "mdi:water-pump"
+
+
+def test_icon_backfill_tibber_abrechnung():
+    assert suggest_entity_icon(_FakeEntry("sensor.tibber_abrechnung"), OrganizerOptions()) == "mdi:receipt-text"
+
+
+def test_icon_backfill_saharastaub_warnung():
+    assert suggest_entity_icon(_FakeEntry("sensor.saharastaub_warnung"), OrganizerOptions()) == "mdi:weather-dust"
+
+
+def test_icon_backfill_abfallentsorgungstermin():
+    assert suggest_entity_icon(_FakeEntry("sensor.abfallentsorgungstermin"), OrganizerOptions()) == "mdi:trash-can"
+
+
+def test_icon_backfill_dreame_roboticmower():
+    assert suggest_entity_icon(_FakeEntry("sensor.dreame_roboticmower"), OrganizerOptions()) == "mdi:robot-mower"
+
+
+def test_icon_backfill_kamera_update():
+    assert suggest_entity_icon(_FakeEntry("sensor.kamera_update"), OrganizerOptions()) == "mdi:cctv"
+
+
+def test_icon_backfill_sd_karte_fehler():
+    assert suggest_entity_icon(_FakeEntry("sensor.sd_karte_fehler"), OrganizerOptions()) == "mdi:sd"
+
+
+def test_icon_backfill_totale_sonnenfinsternis():
+    assert suggest_entity_icon(_FakeEntry("sensor.totale_sonnenfinsternis"), OrganizerOptions()) == "mdi:weather-sunny-off"
+
+
+def test_icon_backfill_davis_weatherlink():
+    assert suggest_entity_icon(_FakeEntry("sensor.davis_weatherlink"), OrganizerOptions()) == "mdi:weather-partly-cloudy"
+
+
+def test_icon_backfill_sonnenhund():
+    assert suggest_entity_icon(_FakeEntry("sensor.sonnenhund"), OrganizerOptions()) == "mdi:white-balance-sunny"
+
+
+def test_icon_backfill_rain_total():
+    assert suggest_entity_icon(_FakeEntry("sensor.rain_total"), OrganizerOptions()) == "mdi:weather-pouring"
+
+
+def test_icon_backfill_maehzonen():
+    assert suggest_entity_icon(_FakeEntry("sensor.maehzonen"), OrganizerOptions()) == "mdi:robot-mower"
+
+
+def test_icon_backfill_klangschale():
+    assert suggest_entity_icon(_FakeEntry("sensor.klangschale"), OrganizerOptions()) == "mdi:bell-ring"
+
+
+def test_icon_backfill_morgenskript():
+    assert suggest_entity_icon(_FakeEntry("sensor.morgenskript"), OrganizerOptions()) == "mdi:weather-sunset-up"
+
+
+def test_icon_backfill_kuehlwagentemperatur():
+    assert suggest_entity_icon(_FakeEntry("sensor.kuehlwagentemperatur"), OrganizerOptions()) == "mdi:snowflake-thermometer"
+
+
+def test_icon_backfill_weed_trimmer():
+    assert suggest_entity_icon(_FakeEntry("sensor.weed_trimmer"), OrganizerOptions()) == "mdi:grass"
+
+
+def test_icon_backfill_helligkeit_wohnzimmer():
+    assert suggest_entity_icon(_FakeEntry("sensor.helligkeit_wohnzimmer"), OrganizerOptions()) == "mdi:brightness-6"
+
+
+def test_icon_backfill_amcrest_ip8m():
+    assert suggest_entity_icon(_FakeEntry("sensor.amcrest_ip8m"), OrganizerOptions()) == "mdi:cctv"
+
+
+def test_icon_backfill_lux_dachterrasse():
+    assert suggest_entity_icon(_FakeEntry("sensor.lux_dachterrasse"), OrganizerOptions()) == "mdi:brightness-5"
+
+
+def test_icon_backfill_ringfinsternis():
+    assert suggest_entity_icon(_FakeEntry("sensor.ringfinsternis"), OrganizerOptions()) == "mdi:weather-sunny-off"
+
+
+def test_icon_backfill_weihnachtsbaumbeleuchtung():
+    assert suggest_entity_icon(_FakeEntry("sensor.weihnachtsbaumbeleuchtung"), OrganizerOptions()) == "mdi:pine-tree"
+
+
+def test_icon_backfill_rollo_position():
+    assert suggest_entity_icon(_FakeEntry("sensor.rollo_position"), OrganizerOptions()) == "mdi:roller-shade"
+
+
+def test_icon_backfill_water_filter_cartridge():
+    assert suggest_entity_icon(_FakeEntry("sensor.water_filter_cartridge"), OrganizerOptions()) == "mdi:water-check"
+
+
+def test_icon_backfill_aussenbeschattung():
+    assert suggest_entity_icon(_FakeEntry("sensor.aussenbeschattung"), OrganizerOptions()) == "mdi:awning-outline"
+
+
+def test_icon_backfill_schliesszustand():
+    assert suggest_entity_icon(_FakeEntry("sensor.schliesszustand"), OrganizerOptions()) == "mdi:lock-question"
+
+
+def test_icon_backfill_turret_kamera():
+    assert suggest_entity_icon(_FakeEntry("sensor.turret_kamera"), OrganizerOptions()) == "mdi:cctv"
+
+
+def test_icon_backfill_durchbruchmelder():
+    assert suggest_entity_icon(_FakeEntry("sensor.durchbruchmelder"), OrganizerOptions()) == "mdi:shield-alert"
+
+
+def test_icon_backfill_wuehlmaus():
+    assert suggest_entity_icon(_FakeEntry("sensor.wuehlmaus"), OrganizerOptions()) == "mdi:rodent"
+
+
+def test_icon_backfill_sonnenmarkise():
+    assert suggest_entity_icon(_FakeEntry("sensor.sonnenmarkise"), OrganizerOptions()) == "mdi:awning-outline"
+
+
+def test_icon_backfill_wischpads():
+    assert suggest_entity_icon(_FakeEntry("sensor.wischpads"), OrganizerOptions()) == "mdi:robot-vacuum"
+
+
+def test_icon_backfill_heimkinoraum():
+    assert suggest_entity_icon(_FakeEntry("sensor.heimkinoraum"), OrganizerOptions()) == "mdi:theater"
+
+
+def test_icon_backfill_septic_tank_alarm():
+    assert suggest_entity_icon(_FakeEntry("sensor.septic_tank_alarm"), OrganizerOptions()) == "mdi:water-alert"
+
+
+def test_icon_backfill_spuelmittel():
+    assert suggest_entity_icon(_FakeEntry("sensor.spuelmittel"), OrganizerOptions()) == "mdi:bottle-tonic"
+
+
+def test_icon_backfill_biomuell_sammelbehaelter():
+    assert suggest_entity_icon(_FakeEntry("sensor.biomuell_sammelbehaelter"), OrganizerOptions()) == "mdi:leaf"
