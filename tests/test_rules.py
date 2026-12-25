@@ -469,6 +469,7 @@ def test_affected_count_sums_labels_and_areas():
 def test_affected_count_cleanup_and_remove_all():
     assert affected_count({"cleanup": {"updated": 7}}) == 7
     assert affected_count({"remove_all": {"updated": 42}}) == 42
+    assert affected_count({"categories": {"assigned": 3}}) == 3
 
 
 def test_affected_count_ignores_non_dict_sections():
@@ -1064,16 +1065,24 @@ def test_suggest_entity_icon_longer_keyword_beats_shorter_substring():
     assert suggest_entity_icon(entry, OrganizerOptions()) == "mdi:home-battery"
 
 
-def test_keyword_labels_by_length_is_sorted_and_complete():
-    # KEYWORD_LABELS_BY_LENGTH is what makes the longest-match fix above
-    # (and the equivalent priority fix in _collect_label_keys) actually
-    # take effect — guard its two invariants directly so a future refactor
-    # can't silently regress back to dict-insertion-order matching.
-    pairs = rules.KEYWORD_LABELS_BY_LENGTH
-    assert len(pairs) == len(rules.KEYWORD_LABELS)
-    assert dict(pairs) == rules.KEYWORD_LABELS
-    lengths = [len(needle) for needle, _key in pairs]
-    assert lengths == sorted(lengths, reverse=True)
+def test_matching_keywords_equals_full_vocabulary_scan():
+    # matching_keywords() only looks up slices next to a space. It must return
+    # exactly what testing every single keyword would, longest needle first.
+    ordered = sorted(rules.KEYWORD_LABELS, key=len, reverse=True)
+    for text in (
+        "sensor.tesla_powerwall_soc Tesla Powerwall SoC",
+        "sensor.wasserverbrauch Wasserverbrauch",
+        "switch.garagensteckdose Garagensteckdose",
+        "sensor.evcc_grid_power evcc Grid Power",
+        "sensor.kitchen_oven_temp Kitchen Oven Temp",
+        "binary_sensor.smartlockdown_status",
+        "x",
+        "",
+    ):
+        hay = rules._normalize(text)
+        assert rules.matching_keywords(hay) == [
+            needle for needle in ordered if rules._keyword_hit(needle, hay)
+        ], text
 
 
 def test_no_false_positive_smartlockdown_and_ofenrohr():

@@ -98037,22 +98037,20 @@ KEYWORD_VETOES: Final[dict[str, frozenset[str]]] = {
     "leaf wetness": frozenset({"humidity", "leak"}),
 }
 
-# KEYWORD_LABELS sorted longest-needle-first so callers that stop at the
-# first match (suggest_entity_icon) or that care about match priority
-# (_collect_label_keys, under the max_labels cap) prefer the most specific
-# keyword rather than whichever happens to sit earlier in dict insertion
-# order. A generic word like "power" and a specific compound like
-# "powerwall" can both be substrings of the same entity name; without this,
-# whichever was added to the dict first would always win, silently shadowing
-# the other's icon/label forever (the fix stays correct regardless of the
-# order new vocabulary batches get merged in).
-KEYWORD_LABELS_BY_LENGTH: Final[tuple[tuple[str, str], ...]] = tuple(
-    sorted(KEYWORD_LABELS.items(), key=lambda item: len(item[0]), reverse=True)
-)
+# Match priority of every keyword: longest needle first, dict order among equal
+# lengths. Callers that stop at the first match (suggest_entity_icon) or care
+# about priority under the max_labels cap (_collect_label_keys) then prefer the
+# most specific keyword: "powerwall" beats "power", regardless of the order new
+# vocabulary batches get merged in.
+KEYWORD_RANK: Final[dict[str, int]] = {
+    needle: rank
+    for rank, needle in enumerate(sorted(KEYWORD_LABELS, key=len, reverse=True))
+}
+_NEEDLE_LENGTHS: Final[tuple[int, ...]] = tuple(sorted({len(n) for n in KEYWORD_LABELS}))
 
 # Known vehicle/model names; matched as whole words in entity_id/name and
 # always labeled "car" (even when a device_class also applies). This check
-# runs ahead of the length-sorted KEYWORD_LABELS pass and, unlike it, gates
+# runs ahead of the KEYWORD_LABELS pass and, unlike it, gates
 # the rest of that pass on a hit (see curated_hit below) — so a false
 # positive here doesn't just mislabel the entity, it also suppresses the
 # correct keyword label the entity would otherwise have gotten.
@@ -98293,6 +98291,28 @@ def _keyword_hit(needle: str, hay: str) -> bool:
     return False
 
 
+def matching_keywords(hay: str) -> list[str]:
+    """Return every built-in keyword that hits ``hay``, most specific first.
+
+    Same result as testing :func:`_keyword_hit` against each keyword, but
+    without walking the whole vocabulary per entity: a hit always starts or
+    ends at a space of ``hay`` (next to it, or on it for padded needles), so
+    looking up just those slices is enough. The full walk took milliseconds
+    per entity and blocked the event loop for seconds on a large registry.
+    """
+    hits: set[str] = set()
+    for pos, char in enumerate(hay):
+        if char != " ":
+            continue
+        for edge in (pos, pos + 1):
+            for length in _NEEDLE_LENGTHS:
+                if (word := hay[edge : edge + length]) in KEYWORD_LABELS:
+                    hits.add(word)
+                if length <= edge and (word := hay[edge - length : edge]) in KEYWORD_LABELS:
+                    hits.add(word)
+    return sorted(hits, key=KEYWORD_RANK.__getitem__)
+
+
 def _normalize_slug(text: str) -> str:
     """Like :func:`_normalize`, but drops the diaeresis instead of expanding it.
 
@@ -98465,9 +98485,9 @@ def invalid_custom_rule_labels(text: str | None) -> list[str]:
 def affected_count(last_run: dict | None) -> int:
     """Total registry writes in a run summary (labels/areas/icons/cleanup).
 
-    ``icons`` counts too: an icon-only run writes to the registry like any
-    other, and leaving it out made the "Last run" sensor report 0 for a run
-    that had just set hundreds of icons.
+    ``icons`` and ``categories`` count too: they write to the registry like
+    any other section, and leaving one out makes the "Last run" sensor report
+    0 for a run that did change something.
     """
     if not last_run:
         return 0
@@ -98475,6 +98495,7 @@ def affected_count(last_run: dict | None) -> int:
     for section, key in (
         ("labels", "updated"),
         ("areas", "assigned"),
+        ("categories", "assigned"),
         ("icons", "icons_set"),
         ("cleanup", "updated"),
         ("remove_all", "updated"),
@@ -98503,7 +98524,7 @@ def _collect_label_keys(
     it maps to, and used to look up a more specific icon in
     :data:`SPECIFIC_ICONS`. Shared by :func:`compute_label_specs` and
     :func:`suggest_entity_icon` so both stay in sync. Keyword needles are
-    checked longest-first (see :data:`KEYWORD_LABELS_BY_LENGTH`) so a
+    checked longest-first (see :data:`KEYWORD_RANK`) so a
     compound word's label takes priority over a shorter substring under the
     ``max_labels`` cap.
     """
@@ -98609,31 +98630,21 @@ def _collect_label_keys(
                 entry, "original_name", None
             )
             hay = _normalize(f"{entry.entity_id} {ename or ''}")
-            # Longest needle first (KEYWORD_LABELS_BY_LENGTH), so a compound
-            # is seen before its parts. Matches are *not* mutually exclusive:
-            # "ble temp" is both climate and temperature, "kitchen oven temp"
-            # is both an appliance and a temperature. Only the handful of
-            # genuinely contradictory pairs are cancelled, via KEYWORD_VETOES —
-            # collected in a first pass over every matching needle so a
-            # shorter needle's veto still applies even when a longer,
-            # unrelated needle for the same key was seen first (e.g. a pool
-            # pump's "poolpumpe", 9 chars, cancelling "car" from the equally
-            # long "ladevorgang" needs to win regardless of which one
-            # KEYWORD_LABELS_BY_LENGTH happens to place first).
+            # Longest needle first, so a compound is seen before its parts.
+            # Matches are *not* mutually exclusive: "ble temp" is both climate
+            # and temperature, "kitchen oven temp" is both an appliance and a
+            # temperature. Only the handful of genuinely contradictory pairs
+            # are cancelled, via the KEYWORD_VETOES collected above.
             candidates: dict[str, str] = {}
-            vetoed: set[str] = set()
             for needle, key in sorted(
                 options.custom_rules.items(), key=lambda item: len(item[0]), reverse=True
             ):
                 if _keyword_hit(needle, hay):
                     candidates.setdefault(key, needle)
-            for needle, key in KEYWORD_LABELS_BY_LENGTH:
-                if not _keyword_hit(needle, hay):
-                    continue
-                candidates.setdefault(key, needle)
-                vetoed |= KEYWORD_VETOES.get(needle, frozenset())
+            for needle in matching_keywords(hay):
+                candidates.setdefault(KEYWORD_LABELS[needle], needle)
             for key, needle in candidates.items():
-                if key not in vetoed and key not in early_vetoes:
+                if key not in early_vetoes:
                     add(key, reason=needle)
     elif not keys:
         # A config/diagnostic helper no curated integration recognized is
@@ -98735,11 +98746,10 @@ def suggest_entity_icon(
             icon = SPECIFIC_ICONS.get(needle.strip())
             if icon:
                 return icon
-    for needle, _key in KEYWORD_LABELS_BY_LENGTH:
-        if _keyword_hit(needle, hay):
-            icon = SPECIFIC_ICONS.get(needle.strip())
-            if icon:
-                return icon
+    for needle in matching_keywords(hay):
+        icon = SPECIFIC_ICONS.get(needle.strip())
+        if icon:
+            return icon
     for kw in CAR_NAME_KEYWORDS:
         if f" {kw} " in hay:
             icon = SPECIFIC_ICONS.get(kw)

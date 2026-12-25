@@ -92,7 +92,7 @@ class LastRunSensor(_BaseSensor):
         last = self._runtime.last_run
         if not last:
             return None
-        sections = ("labels", "areas", "icons", "cleanup", "remove_all")
+        sections = ("labels", "areas", "categories", "icons", "cleanup", "remove_all")
         attrs: dict[str, Any] = {
             k: v for k, v in last.items() if k not in sections
         }

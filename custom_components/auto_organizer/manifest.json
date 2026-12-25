@@ -7,10 +7,10 @@
   ],
   "config_flow": true,
   "documentation": "https://github.com/hiSweid/ha-auto-organizer",
-  "integration_type": "hub",
-  "iot_class": "local_polling",
+  "integration_type": "service",
+  "iot_class": "calculated",
   "issue_tracker": "https://github.com/hiSweid/ha-auto-organizer/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.11.41"
+  "version": "0.11.42"
 }

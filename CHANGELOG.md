@@ -6,6 +6,24 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.11.42] - 2026-12-25
+
+### Changed
+- Matching an entity against the vocabulary is about 40 times faster. Every entity used
+  to be tested against each of the 47,000 keywords, which kept Home Assistant's event
+  loop busy for 15 seconds and more per run on an installation with 3,000 entities. Only
+  the word edges are looked up now; the resulting labels and icons are identical.
+- 373 more keywords and 377 more icons.
+- The manifest describes the integration as a calculated service instead of a polling hub.
+
+### Fixed
+- The dry-run switch now also stops the automatic labeling of new entities. They were
+  still written while the switch was on.
+- The "Last run" sensor counts automation and script categories, and no longer carries
+  the full list of changed entities in its attributes.
+- Reloading the integration while Home Assistant is still starting no longer leaves a
+  second startup run behind.
+
 ## [0.11.41] - 2026-12-01
 
 ### Fixed

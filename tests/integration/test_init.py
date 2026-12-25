@@ -865,3 +865,70 @@ async def test_assign_areas_does_not_promote_conflicting_device(
         ent_reg.async_get("sensor.sittingpit_bridge_rssi").area_id
         != ent_reg.async_get("sensor.wohnzimmer_bridge_rssi").area_id
     )
+
+
+async def test_dry_run_switch_stops_auto_labeling(hass: HomeAssistant) -> None:
+    from datetime import timedelta
+
+    from homeassistant.helpers import entity_registry as er
+    from homeassistant.util import dt as dt_util
+
+    entry = await _add_entry(hass)
+    entry.runtime_data.dry_run = True
+    ent_reg = er.async_get(hass)
+    ent_reg.async_get_or_create(
+        "light", "test", "dry_lamp", suggested_object_id="dry_lamp"
+    )
+    await hass.async_block_till_done()
+    async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=16))
+    await hass.async_block_till_done()
+
+    assert not ent_reg.async_get("light.dry_lamp").labels
+    assert not entry.runtime_data.last_labeled
+
+
+async def test_last_run_sensor_includes_categories_without_change_list(
+    hass: HomeAssistant,
+) -> None:
+    from homeassistant.helpers import category_registry as cr
+    from homeassistant.helpers import entity_registry as er
+
+    cr.async_get(hass).async_create(scope="automation", name="Keller")
+    er.async_get(hass).async_get_or_create(
+        "automation", "test", "keller_licht", suggested_object_id="keller_licht"
+    )
+    await _add_entry(hass)
+    await hass.services.async_call(
+        DOMAIN, "assign_categories", {}, blocking=True, return_response=True
+    )
+    await hass.async_block_till_done()
+
+    state = hass.states.get("sensor.entity_auto_organizer_last_run")
+    assert state.state == "1"
+    assert state.attributes["categories"] == {"scanned": 1, "assigned": 1}
+
+
+async def test_unload_before_start_cancels_startup_run(hass: HomeAssistant) -> None:
+    from unittest.mock import patch
+
+    from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
+    from homeassistant.core import CoreState
+
+    from custom_components.auto_organizer.const import CONF_RUN_ON_STARTUP
+    from custom_components.auto_organizer.coordinator import AutoOrganizerRuntime
+
+    hass.set_state(CoreState.not_running)
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="Entity Auto-Organizer",
+        options={CONF_RUN_ON_STARTUP: True},
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    assert await hass.config_entries.async_unload(entry.entry_id)
+
+    with patch.object(AutoOrganizerRuntime, "async_execute") as execute:
+        hass.set_state(CoreState.running)
+        hass.bus.async_fire(EVENT_HOMEASSISTANT_STARTED)
+        await hass.async_block_till_done()
+    execute.assert_not_called()

@@ -189,7 +189,7 @@ async def async_setup_entry(
             # assignment and icons no matter what the user configured.
             await runtime.async_execute()
 
-        async_at_started(hass, _run_on_start)
+        entry.async_on_unload(async_at_started(hass, _run_on_start))
 
     interval = entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
     if interval and interval > 0:
@@ -213,9 +213,12 @@ async def async_setup_entry(
         async def _flush_new() -> None:
             ids = set(pending)
             pending.clear()
-            if not ids:
+            # The dry-run switch counts here as well, same as for startup and
+            # periodic runs. Nobody sees a preview from here, so just skip it.
+            if not ids or runtime.dry_run:
                 return
             options = _options_from_entry(hass, entry)
+            options.dry_run = False
             result = await runtime.organizer.run(options, entity_filter=ids)
             # assign_areas() has no entity_filter (it scans the registry and
             # skips anything that already has an area), but that's cheap and
@@ -278,7 +281,7 @@ async def async_setup_entry(
     async def _refresh_stats(*_) -> None:
         runtime.refresh_stats()
 
-    async_at_started(hass, _refresh_stats)
+    entry.async_on_unload(async_at_started(hass, _refresh_stats))
     entry.async_on_unload(
         async_track_time_interval(hass, _refresh_stats, timedelta(minutes=5))
     )
